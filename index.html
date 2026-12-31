@@ -289,6 +289,21 @@ button.pcard:hover{transform:translateY(-2px); box-shadow:var(--shadow-2); borde
 .rank-more{display:flex; justify-content:center; padding:6px 0 8px}
 .rank-more button{width:100%; height:38px; border:1px dashed #D5D0C2; background:#FBFAF6; border-radius:11px; font-size:12.5px; font-weight:600; color:var(--ink-2)}
 .rank-more button:hover{background:#F5F3EC}
+.rank-history{border-top:1px solid var(--line-2); margin:0 2px 2px}
+.rank-history>.rank-row{cursor:pointer; list-style:none}
+.rank-history>.rank-row::-webkit-details-marker{display:none}
+.rank-history .rank-avatar{display:grid; place-items:center; font-weight:800; font-size:12px; color:var(--muted); background:var(--bg-2); border:1px solid var(--line-2)}
+.rank-history .rank-val b{font-size:11px; font-weight:700; color:var(--muted); white-space:nowrap}
+.rank-history .rank-val small{display:flex; align-items:center; justify-content:flex-end; gap:3px; font-size:10px}
+.rank-history .rank-disclosure{width:10px; height:10px; flex:none; transition:transform .15s}
+.rank-history[open] .rank-disclosure{transform:rotate(180deg)}
+.rank-history-content{margin:0 6px 9px; padding:8px 9px; border:1px solid var(--line-2); border-radius:10px; background:var(--bg-2)}
+.rank-history-content .term-chips{display:flex; flex-wrap:wrap; gap:5px; overflow:visible}
+.rank-history-content .term-chip{min-height:28px; padding:5px 7px; gap:5px; cursor:default}
+.rank-history-content .term-chip b,.rank-history-content .term-chip span{font-size:10.5px}
+.rank-history-note{font-size:11px; line-height:1.55; color:var(--muted); margin:7px 0 0}
+.rank-history-note a{color:var(--ink-2); text-decoration:underline; text-underline-offset:2px}
+@media (min-width:768px){.rank-history-content{margin-left:84px;margin-right:8px}}
 
 /* party seats (assembly) */
 .rank-dot{width:12px; height:12px; border-radius:4px; display:block; margin:0 auto}
@@ -1646,7 +1661,7 @@ a.evs-src:hover{border-color:#C9C4B6; background:#fff}
           <div class="sec-head">
             <div>
               <h2 id="chart-title">한눈에 보는 역대 이행률</h2>
-              <p id="chart-sub">당선인 12명(15개 임기) · 최신 임기 기준 · 평균 0~5점</p>
+              <p id="chart-sub">평가된 당선인 12명(15개 임기) · 당선 임기 우선 · 평균 0~5점</p>
             </div>
             <div class="sec-tools" id="chart-sort"></div>
           </div>
@@ -2026,7 +2041,8 @@ a.evs-src:hover{border-color:#C9C4B6; background:#fff}
     <h3>어떻게 평가하고,<br>어디까지 보증하는가.</h3>
     <p class="sheet-sub">Candora는 정치인의 공약 원문과 세부 이행항목, 평가 이유, 근거 출처를 함께 기록합니다. 점수 산정 기준과 등급 구간, 출처 검증·정정 원칙, 데이터의 한계를 그대로 공개합니다.</p>
     <nav class="method-toc" aria-label="평가 기준 목차">
-      <button type="button" data-scroll-in="crit-scale">0~5점 기준</button>
+      <button type="button" data-scroll-in="crit-scale">대통령 평가 기준</button>
+      <button type="button" data-scroll-in="crit-assembly">국회의원 평가 기준</button>
       <button type="button" data-scroll-in="crit-grades">등급 A+~D 구간</button>
       <button type="button" data-scroll-in="crit-sources">출처 검증·정정 원칙</button>
       <button type="button" data-scroll-in="crit-limits">데이터 한계</button>
@@ -2034,7 +2050,7 @@ a.evs-src:hover{border-color:#C9C4B6; background:#fff}
     </nav>
 
     <section class="method-sec" id="crit-scale">
-      <h4 class="method-h"><span class="num">01</span>0~5점 평가 기준</h4>
+      <h4 class="method-h"><span class="num">01</span>대통령 0~5점 평가 기준</h4>
       <p class="method-lead">법률소비자연맹 방식의 0~5점 단일 점수를 0.5 간격으로 매기고(5.0~0.0), 세부 이행항목(말단 항목)마다 점수를 기록한 뒤 평균을 공약·임기 점수로 표시합니다.</p>
       <div class="crit-list">
         <div class="crit-item"><span class="crit-score" style="--c:#0F8A5F; --cbg:#E6F4EC">5.0</span><div><b>완료</b><span>사업이 완료됐거나 기한 내 완료가 확실한 경우</span></div></div>
@@ -2044,7 +2060,15 @@ a.evs-src:hover{border-color:#C9C4B6; background:#fff}
         <div class="crit-item"><span class="crit-score" style="--c:#C05A2E; --cbg:#F9EDE5">1.0</span><div><b>착수</b><span>입법·예산 등 착수 단계에 머문 경우</span></div></div>
         <div class="crit-item"><span class="crit-score" style="--c:#BC3B2E; --cbg:#F9E8E5">0.0</span><div><b>미이행 · 무산</b><span>착수되지 않았거나 중단·무산된 경우</span></div></div>
       </div>
+      <p class="method-callout"><b>종료 임기의 표시 기준:</b> 실제 임기 종료일이 지난 경우, 점수는 바꾸지 않고 상태 문구만 구분합니다. 5.0점 완료, 3.5 이상 5.0 미만 상당 이행, 1.5 이상 3.5 미만 부분 이행, 0 이상 1.5 미만 미미·미이행입니다. 공약 평균은 반올림 전후 차이를 피하도록 기록된 평균 점수 기준으로 표시하며, 미평가는 별도로 분리합니다. 임기 중에는 기존 단계 명칭을 유지합니다.</p>
       <div class="method-callout"><b>미평가는 0점과 다릅니다.</b> 아직 평가하지 않은 항목은 0점으로 계산하지 않고 <b>미평가</b>로 표시합니다. 평가 대상 수와 평가 완료 수를 항상 함께 표시합니다.</div>
+    </section>
+
+    <section class="method-sec" id="crit-assembly">
+      <h4 class="method-h">국회의원 평가 기준 · RUBRIC v1.1</h4>
+      <p class="method-lead">제22대 국회의원 공약은 입법형·예산형·비입법·지역현안형으로 구분하고, 공식 기록에서 의원의 기여를 확인해 0~5점을 0.5점 간격으로 부여합니다. 대표발의 법안의 성립은 5.0점, 발의만 확인된 경우 2.0점, 공동발의만 확인된 경우 최대 3.0점입니다. 의원 기여가 확인되지 않은 정부·지자체 사업은 최대 2.0점으로 제한합니다. 활동이 없다고 교차 확인된 경우만 0점, 근거가 부족하면 미평가로 분리합니다.</p>
+      <p class="method-callout">RUBRIC v1.1 확정일: 2026.12.30 · 적용 범위: 제22대 국회의원. 이 시안의 국회의원 평가 점수는 아직 미표시입니다. 대통령 평가의 별도 버전 번호는 기록되어 있지 않으며 세부 항목별 평가일을 표시합니다.</p>
+      <p>Candora는 정치인의 성향이나 의도를 단정하지 않고, 공개된 공식 기록과 기준에 따라 공약의 진행 수준을 기록하는 서비스입니다.</p>
     </section>
 
     <section class="method-sec" id="crit-grades">
@@ -2397,9 +2421,15 @@ const PARTY_COLORS = {
    한 사람이 여러 임기를 가진 경우(박정희 제5~7대, 이승만 제2~3대)는
    카드·목록·선택기에서 인물 1건으로만 보여주고, 상세 성적표의
    [제N대] 임기 전환 칩으로 임기를 바꾼다.
-   - 대표(기본) 임기: 가장 최신 임기(평가 완료 임기 우선)
+   - 대표(기본) 임기: 당선 우선, 당선 중 최신 평가 임기 우선
    - range / rangeShort: 보유 임기 범위 라벨 (예: 제5~7대 / 5~7대)
    ========================================================= */
+function primaryElection(items){
+  const elected = items.filter(t => t.result === '당선' || (t.result == null && t.termStart));
+  const pool = elected.length ? elected : items;
+  const evaluated = pool.filter(t => (t.evaluated || 0) > 0);
+  return (evaluated.length ? evaluated : pool).slice().sort((a,b) => Number(b.electionNo) - Number(a.electionNo))[0];
+}
 const persons = [];
 const personByName = {};
 const personOfTermId = {};
@@ -2417,9 +2447,7 @@ const personOfTermId = {};
   persons.forEach(p => {
     p.terms.sort((a, b) => parseInt(a.electionNo, 10) - parseInt(b.electionNo, 10));
     p.termIds = p.terms.map(t => t.id);
-    const evaluated = p.terms.filter(t => (t.evaluated || 0) > 0);
-    const pool = evaluated.length ? evaluated : p.terms;
-    p.primary = pool[pool.length - 1];          // 대수 오름차순의 마지막 = 가장 최신 임기
+    p.primary = primaryElection(p.terms);
     p.multi = p.terms.length > 1;
     const nos = p.terms.map(t => parseInt(t.electionNo, 10));
     const contiguous = nos.every((n, i) => i === 0 || n === nos[i - 1] + 1);
@@ -2430,6 +2458,7 @@ const personOfTermId = {};
       ? (contiguous ? `${nos[0]}~${nos[nos.length - 1]}대` : p.terms.map(t => t.electionNo).join('·') + '대')
       : `${nos[0]}대`;
     p.photoKey = p.primary.photoKey || p.photoKey;
+    p.party = p.primary.party;
   });
 })();
 function personOfTerm(t){ return t ? (personOfTermId[t.id] || null) : null; }
@@ -2741,9 +2770,33 @@ const SCORE_LEVELS = [
   {min:1, label:'착수',       c:'#C05A2E', bg:'#F9EDE5'},
   {min:0, label:'미이행',      c:'#BC3B2E', bg:'#F9E8E5'}
 ];
-function scoreMeta(s){
-  const v = (s == null || isNaN(Number(s))) ? 0 : Number(s);
-  return SCORE_LEVELS.find(l => v >= l.min) || SCORE_LEVELS[SCORE_LEVELS.length - 1];
+const ENDED_SCORE_LEVELS = [
+  {min:5, label:'완료', c:'#0F8A5F', bg:'#E6F4EC'},
+  {min:3.5, label:'상당 이행', c:'#2463D4', bg:'#E9F0FD'},
+  {min:1.5, label:'부분 이행', c:'#B2720B', bg:'#FAF0DA'},
+  {min:0, label:'미미·미이행', c:'#BC3B2E', bg:'#F9E8E5'}
+];
+const UNEVALUATED_META = {label:'미평가', c:'#64748B', bg:'#F1F0EC'};
+function validScore(s){
+  return (typeof s === 'number' || typeof s === 'string' && s.trim() !== '') && Number.isFinite(Number(s)) && Number(s) >= 0 && Number(s) <= 5;
+}
+function termHasEnded(t, today = todayKstDate()){
+  const end = t && t.termEnd;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(end || '')) return false;
+  const date = new Date(end + 'T00:00:00Z');
+  return Number.isFinite(date.getTime()) && date.toISOString().slice(0,10) === end && end < today;
+}
+function scoreMeta(s, term){
+  if (!validScore(s)) return UNEVALUATED_META;
+  const v = Number(s);
+  const levels = termHasEnded(term) ? ENDED_SCORE_LEVELS : SCORE_LEVELS;
+  return levels.find(l => v >= l.min);
+}
+function rateScore(r){
+  return (typeof r === 'number' || typeof r === 'string' && r.trim() !== '') && Number.isFinite(Number(r)) && Number(r) >= 0 && Number(r) <= 100 ? Number(r) / 20 : null;
+}
+function bucketDisplay(k, term){
+  return termHasEnded(term) ? ({done:'100%',adv:'60~99%',part:'20~59%',none:'0~19%'})[k] : BUCKETS[k].label;
 }
 
 /* =========================================================
@@ -2755,12 +2808,12 @@ function renderStats(){
     ['21<small>회</small>', '역대 대선'],
     ['12<small>명</small>', '대통령 당선인 · 15개 임기'],
     ['640<small>건</small>', '공약 · 세부 1,588항목'],
-    ['100<small>%</small>', '평가 항목 1,588 / 1,588']
+    ['100<small>%</small>', '평가 완료율 · 1,588 / 1,588 항목']
   ] : [
     ['300<small>명</small>', '제22대 국회의원 당선인'],
     ['1,500<small>건</small>', '공약 (1인 5건)'],
     ['17<small>+1</small>', '시·도 + 비례대표'],
-    ['100<small>%</small>', '선관위 공약집 1차 PDF']
+    ['100<small>%</small>', '1차 PDF 확보율 · 평가 완료율 아님']
   ];
   box.innerHTML = items.map(([b, s]) => `<div class="stat"><b class="num">${b}</b><span>${s}</span></div>`).join('');
 }
@@ -2845,7 +2898,8 @@ function renderChartPres(){
       <span class="rank-val"><b>${t.pct}%</b><small>${t.score.toFixed(2)}점</small></span>
     </button>`;
   }).join('');
-  card.innerHTML = rows + `<div class="rank-more"><button data-chart-more>${state.chartAll ? '접기' : `전체 ${list.length}명 보기`}</button></div>`;
+  const historyOpen = !!card.querySelector('.rank-history[open]');
+  card.innerHTML = rows + `<div class="rank-more"><button data-chart-more>${state.chartAll ? '접기' : `평가 ${list.length}명 전체 보기`}</button></div>` + renderUnscoredHistory(historyOpen);
 }
 
 /* ---------- 국회의원: 17개 시·도 + 비례대표 탐색 (v3 · 실제 지도 A안) ---------- */
@@ -3070,11 +3124,11 @@ function renderFeed(){
   }).join('') + `<button class="fperson fperson-all" data-goto-scorecard><span class="fperson-name">전체 성적표</span><small>→</small></button>`;
 
   $('eval-list').innerHTML = items.map((f, i) => {
-    const sm = scoreMeta(f.score);
-    const host = (f.sources && f.sources[0] && f.sources[0].host) || '출처';
     const t = f.termId ? termById[f.termId] : null;
+    const sm = scoreMeta(f.score, t);
+    const host = (f.sources && f.sources[0] && f.sources[0].host) || '출처';
     const ph = (t && photos[t.photoKey]) ? `<img src="${photos[t.photoKey]}" alt="">` : '';
-    const scoreTxt = f.score != null ? `${f.score.toFixed(1)}<small>점</small>` : '—';
+    const scoreTxt = validScore(f.score) ? `${Number(f.score).toFixed(1)}<small>점</small>` : '미평가';
     return `<button class="eval-card" data-eval="${i}" aria-label="${esc(f.name)} ${esc(f.node)} 평가 상세 보기">
       <span class="ev-top">
         ${ph}
@@ -3096,15 +3150,15 @@ function renderFeed(){
 function openEvalSheet(i){
   const f = RECENT.items[i];
   if (!f) return;
-  const sm = scoreMeta(f.score);
   const t = f.termId ? termById[f.termId] : null;
+  const sm = scoreMeta(f.score, t);
   const ph = (t && photos[t.photoKey])
     ? `<img class="evs-photo" src="${photos[t.photoKey]}" alt="${esc(f.name)}">`
     : `<span class="evs-photo evs-initials" aria-hidden="true">${esc(f.name.slice(0,1))}</span>`;
   const sources = (f.sources || []).map(s => s.url
     ? `<a class="evs-src" href="${esc(s.url)}" target="_blank" rel="noopener"><b>${esc(s.title || s.host)}</b><span>${esc(s.host)} ↗</span></a>`
     : `<div class="evs-src"><b>${esc(s.title || '출처')}</b></div>`).join('') || `<p class="evs-none">연결된 출처가 없습니다.</p>`;
-  const statusTxt = f.status === 'completed' ? '이행 완료' : (f.status === 'in_progress' ? '이행 중' : '');
+  const statusTxt = termHasEnded(t) || !validScore(f.score) ? '' : (f.status === 'completed' ? '이행 완료' : (f.status === 'in_progress' ? '이행 중' : ''));
   $('eval-sheet').innerHTML = `
     <div class="sheet-grip"></div>
     <div class="evs-head">
@@ -3113,12 +3167,12 @@ function openEvalSheet(i){
         <p class="evs-kicker">최근 평가 상세 · ${fmtDot(f.date)}</p>
         <h3>${esc(f.name)} <small>${esc(f.election)}</small></h3>
       </div>
-      <span class="score-badge lg" style="--c:${sm.c};--cbg:${sm.bg}">${f.score != null ? f.score.toFixed(1) + '<small>점</small>' : '—'}</span>
+      <span class="score-badge lg" style="--c:${sm.c};--cbg:${sm.bg}">${validScore(f.score) ? Number(f.score).toFixed(1) + '<small>점</small>' : '미평가'}</span>
     </div>
     <div class="evs-meta">
       <span class="evs-level" style="--c:${sm.c};--cbg:${sm.bg}">${esc(sm.label)}</span>
       <span class="evs-meta-item">0~5점 만점</span>
-      ${f.progress != null ? `<span class="evs-meta-item">이행률 ${Math.round(f.progress)}%</span>` : ''}
+      ${validScore(f.score) && f.progress != null ? `<span class="evs-meta-item">이행률 ${Math.round(f.progress)}%</span>` : ''}
       ${statusTxt ? `<span class="evs-meta-item">${statusTxt}</span>` : ''}
     </div>
     <div class="evs-block">
@@ -3146,6 +3200,29 @@ function openEvalSheet(i){
   openOverlay('eval');
 }
 
+const unscoredHistory = [
+  {name:'윤보선', electionNo:4,result:'당선',termStart:'1960-08-13',pledgeCount:0,indirect:true},
+  {name:'윤보선', electionNo:5,result:'낙선',pledgeCount:4},
+  {name:'윤보선', electionNo:6,result:'낙선',pledgeCount:6}
+];
+function renderUnscoredHistory(open = false){
+  const primary = primaryElection(unscoredHistory);
+  const chips = unscoredHistory.map(t => `<span class="term-chip ${t === primary ? 'active' : ''}"><b>제${t.electionNo}대 ${esc(t.result)}</b><span>공약 ${t.pledgeCount}건</span></span>`).join('');
+  return `<details class="rank-history" ${open ? 'open' : ''}>
+    <summary id="unscored-history-title" class="rank-row" aria-label="${esc(primary.name)} 선거 이력 보기 · 평가 없음">
+      <span class="rank-no" aria-label="순위 없음">—</span>
+      <span class="rank-photo rank-avatar" aria-hidden="true">${esc(primary.name.slice(0,1))}</span>
+      <span class="rank-mid">
+        <span class="rank-top"><b>${esc(primary.name)}</b><span class="rank-meta">제${primary.electionNo}대 ${esc(primary.result)}</span></span>
+        <span class="rank-sample">국회 간선 · 등록 공약 없음</span>
+      </span>
+      <span class="rank-val"><b>평가 없음</b><small>선거 이력 <svg class="rank-disclosure" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></small></span>
+    </summary>
+    <div class="rank-history-content"><div id="unscored-history-chips" class="term-chips">${chips}</div>
+      <p class="rank-history-note">대표 당선 임기에 등록된 공약이 없어 이행률·등급 및 순위에 포함하지 않습니다. 낙선 이력에는 공약 기록이 있으나 이행평가 대상이 아닙니다. <a href="https://www.pa.go.kr/online_contents/inauguration/president04.jsp" target="_blank" rel="noopener">제4대</a> · <a href="https://museum.nec.go.kr/museum2018/bbs/6/3/1/20170912155756377100_view.do?article_category=12&amp;article_id=20181001162958531100" target="_blank" rel="noopener">제5대</a> · <a href="https://museum.nec.go.kr/museum2018/bbs/2/2/1/20170912155756377100_view.do?article_category=2&amp;article_id=20171208140919663100&amp;bbs_id=20170912155756377100" target="_blank" rel="noopener">제6대</a></p>
+    </div>
+  </details>`;
+}
 function renderHome(){
   renderStats();
   const pres = state.tab === 'pres';
@@ -3196,12 +3273,12 @@ function gaugeSvg(pct, bandColor, score){
   </svg>`;
 }
 
-function distSegs(b, n){
+function distSegs(b, term){
   const total = Math.max(1, b.done + b.adv + b.part + b.none);
   const keys = ['done','adv','part','none'];
   return keys.map(k => {
     if (!b[k]) return '';
-    return `<i style="width:${(b[k] / total * 100).toFixed(2)}%;background:${BUCKETS[k].c}" title="${BUCKETS[k].label} ${b[k]}"></i>`;
+    return `<i style="width:${(b[k] / total * 100).toFixed(2)}%;background:${BUCKETS[k].c}" title="${bucketDisplay(k, term)} ${b[k]}"></i>`;
   }).join('');
 }
 
@@ -3215,13 +3292,16 @@ function srcHtml(s){
   return `<span class="leaf-src none">${esc(label)}</span>`;
 }
 
-function leafHtml(l){
-  const bk = BUCKETS[l.s];
+function leafHtml(l, term){
+  const score = rateScore(l.r);
+  const ended = termHasEnded(term);
+  const bk = ended || !validScore(score) ? scoreMeta(score, term) : (BUCKETS[l.s] || scoreMeta(score, term));
+  const scoreLabel = validScore(score) ? `${ended ? bk.label + ' · ' : ''}${score.toFixed(1)}점 · ${l.r}%` : '미평가';
   return `<div class="leaf">
     <div class="leaf-head">
       <span class="leaf-dot" style="--c:${bk.c}"></span>
       <span class="leaf-title">${esc(l.t)}</span>
-      <span class="leaf-score" style="--c:${bk.c};--cbg:${bk.bg}">${(l.r / 20).toFixed(1)}점 · ${l.r}%</span>
+      <span class="leaf-score" style="--c:${bk.c};--cbg:${bk.bg}">${scoreLabel}</span>
     </div>
     <p class="leaf-why" data-toggle-why>${esc(l.why)}</p>
     <div class="leaf-foot">
@@ -3264,7 +3344,7 @@ function renderScorecard(){
       termbar.innerHTML = `<span class="stb-label">임기</span><div class="term-chips" role="tablist" aria-label="${esc(p.name)} 임기 선택">` +
         p.terms.map(x => {
           const on = x.id === t.id;
-          return `<button class="term-chip ${on ? 'active' : ''}" role="tab" data-term="${x.id}" aria-selected="${on}" aria-label="${esc(p.name)} 제${x.electionNo}대 성적표 보기"><b>제${x.electionNo}대</b><span>${x.pct}%</span></button>`;
+          return `<button class="term-chip ${on ? 'active' : ''}" role="tab" data-term="${x.id}" aria-selected="${on}" aria-label="${esc(p.name)} 제${x.electionNo}대 성적표 보기"><b>제${x.electionNo}대 ${x.result || '당선'}</b><span>${x.target ? x.pct + '%' : '평가 없음'}</span></button>`;
         }).join('') + `</div>`;
     } else {
       termbar.hidden = true;
@@ -3314,8 +3394,8 @@ function renderScorecard(){
   $('sc-metrics').innerHTML = `
     <div class="metric"><small><i style="--c:var(--ink-2)"></i>평가 항목</small><b class="num">${t.evaluated}<em>/${t.target}</em></b><span>${evalRate}% 평가 완료</span></div>
     <div class="metric"><small><i style="--c:${BUCKETS.done.c}"></i>완료</small><b class="num">${t.b.done}<em>건</em></b><span>100% 이행</span></div>
-    <div class="metric"><small><i style="--c:${BUCKETS.adv.c}"></i>이행 중</small><b class="num">${t.b.adv}<em>건</em></b><span>60~99% 구간</span></div>
-    <div class="metric"><small><i style="--c:${BUCKETS.part.c}"></i>부분·미이행</small><b class="num">${t.b.part + t.b.none}<em>건</em></b><span>부분 ${t.b.part} · 미이행\u00A0${t.b.none}</span></div>`;
+    <div class="metric"><small><i style="--c:${BUCKETS.adv.c}"></i>${termHasEnded(t) ? '60~99% 구간' : '이행 중'}</small><b class="num">${t.b.adv}<em>건</em></b><span>60~99% 구간</span></div>
+    <div class="metric"><small><i style="--c:${BUCKETS.part.c}"></i>${termHasEnded(t) ? '0~59% 구간' : '부분·미이행'}</small><b class="num">${t.b.part + t.b.none}<em>건</em></b><span>${termHasEnded(t) ? '20~59% ' : '부분 '}${t.b.part} · ${termHasEnded(t) ? '0~19% ' : '미이행\u00A0'}${t.b.none}</span></div>`;
 
   // hub chips
   const hubCount = {};
@@ -3343,10 +3423,13 @@ function renderScorecard(){
       const open = state.expanded.has(pk);
       const showAll = state.leafAll.has(pk);
       const leaves = showAll ? p.leaves : p.leaves.slice(0, 3);
-      const pb = band(p.avg);
+      const ended = termHasEnded(t);
+      const pledgeScore = validScore(p.score) ? Number(p.score) : (p.score === undefined ? rateScore(p.avg) : null);
+      const pledgeMeta = scoreMeta(pledgeScore, t);
+      const pb = ended || !validScore(pledgeScore) ? pledgeMeta : band(p.avg);
       const legend = ['done','adv','part','none']
         .filter(k => p.b[k] > 0)
-        .map(k => `<span><i style="background:${BUCKETS[k].c}"></i>${BUCKETS[k].label} ${p.b[k]}</span>`).join('');
+        .map(k => `<span><i style="background:${BUCKETS[k].c}"></i>${bucketDisplay(k,t)} ${p.b[k]}</span>`).join('');
       return `<details class="pledge" data-pk="${pk}" ${open ? 'open' : ''}>
         <summary class="pl-sum">
           <span class="pl-no num">${pad2(p.no)}</span>
@@ -3355,15 +3438,15 @@ function renderScorecard(){
             <span class="pl-meta">
               <span class="cat">${p.hubs.map(h => hubLabelBySlug[h] || h).join(' · ')}</span>
               <span>세부 항목 ${p.n}</span>
-              <span class="pl-score" style="--c:${pb.c}">${(p.avg / 20).toFixed(1)}점 · ${p.avg}%</span>
+              <span class="pl-score" style="--c:${pb.c}">${validScore(pledgeScore) ? `${ended ? pledgeMeta.label + ' · ' + pledgeScore.toFixed(2) : (p.avg / 20).toFixed(1)}점 · ${p.avg}%` : '미평가'}</span>
             </span>
-            <span class="pl-dist">${distSegs(p.b)}</span>
+            <span class="pl-dist">${distSegs(p.b,t)}</span>
           </span>
           <span class="pl-caret"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span>
         </summary>
         <div class="pl-body">
           <div class="legend-row">${legend}</div>
-          <div class="leaf-list">${leaves.map(leafHtml).join('')}</div>
+          <div class="leaf-list">${leaves.map(l => leafHtml(l,t)).join('')}</div>
           ${p.n > 3 ? `<button class="more-btn" data-leaf-more="${pk}">${showAll ? '접기' : `세부 항목 ${p.n}개 모두 보기`}</button>` : ''}
         </div>
       </details>`;
@@ -3502,15 +3585,21 @@ function compareQuoteText(A, B){
     `https://www.candora.kr/compare?a=${encodeURIComponent(A.id)}&b=${encodeURIComponent(B.id)}`;
 }
 
+function termEvaluationDate(t){
+  return t.pledges.flatMap(p => p.leaves || []).map(l => l.d).filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d || '')).sort().pop() || '';
+}
+function shareMeta(t){return `${statusLabel(t)} · 평가 ${t.evaluated}/${t.target}`;}
+function shareDate(t){const d = termEvaluationDate(t);return d ? `최근 평가 ${fmtDot(d)}` : '평가일 미기록';}
 function renderShare(A, B){
   $('share-stage').innerHTML = `<div class="share-card ${state.shape}">
-    <div class="sh-top"><span class="sh-brand">Candora</span><span class="sh-date">2026.12 · 공약 이행 리포트</span></div>
+    <div class="sh-top"><span class="sh-brand">Candora</span><span class="sh-date">대통령 공약 이행 리포트</span></div>
     <div class="sh-title">${esc(A.name)} <em>vs</em> ${esc(B.name)}</div>
     <div class="sh-body">
       <div class="sh-side" style="--sc:#7FB2FF">
         <img src="${photo(A.photoKey)}" alt="">
         <b>${esc(A.name)}</b>
         <span>제${A.electionNo}대 · ${esc(A.party)}</span>
+        <span>${esc(shareMeta(A))}</span><span>${esc(shareDate(A))}</span>
         <strong>${A.pct}%</strong>
         <span class="bar"><i style="width:${A.pct}%;background:#7FB2FF"></i></span>
       </div>
@@ -3519,6 +3608,7 @@ function renderShare(A, B){
         <img src="${photo(B.photoKey)}" alt="">
         <b>${esc(B.name)}</b>
         <span>제${B.electionNo}대 · ${esc(B.party)}</span>
+        <span>${esc(shareMeta(B))}</span><span>${esc(shareDate(B))}</span>
         <strong>${B.pct}%</strong>
         <span class="bar"><i style="width:${B.pct}%;background:#FFB07A"></i></span>
       </div>
@@ -3526,7 +3616,7 @@ function renderShare(A, B){
     <div class="sh-rows">
       <div class="sh-row"><b class="a">${A.score.toFixed(2)}점</b><span>평균 점수</span><b class="b">${B.score.toFixed(2)}점</b></div>
       <div class="sh-row"><b class="a">${A.b.done}건</b><span>완료 항목</span><b class="b">${B.b.done}건</b></div>
-      <div class="sh-row"><b class="a">${A.evaluated}개</b><span>평가 항목</span><b class="b">${B.evaluated}개</b></div>
+      <div class="sh-row"><b class="a">${A.evaluated}/${A.target}</b><span>평가 항목</span><b class="b">${B.evaluated}/${B.target}</b></div>
       <div class="sh-row"><b class="a">${A.pledgeCount}건</b><span>공약 수</span><b class="b">${B.pledgeCount}건</b></div>
     </div>
     <div class="sh-foot"><b>candora.kr</b><span>법률소비자연맹 0~5점 기준 · 1차 출처 검증</span></div>
@@ -3587,7 +3677,7 @@ async function drawShareCanvas(A, B){
   x.fillStyle = '#FFFFFF'; x.font = `900 ${story ? 50 : 58}px ${SERIF}`;
   x.fillText('Candora', P, P + 46);
   x.fillStyle = '#9DB0C9'; x.font = `600 ${story ? 21 : 23}px ${SANS}`; x.textAlign = 'right';
-  x.fillText('2026.12 · 공약 이행 리포트', W - P, P + 42);
+  x.fillText('대통령 공약 이행 리포트', W - P, P + 42);
   x.textAlign = 'left';
 
   // title
@@ -3611,7 +3701,7 @@ async function drawShareCanvas(A, B){
     const rows = [
       [`${A.score.toFixed(2)}점`, '평균 점수', `${B.score.toFixed(2)}점`],
       [`${A.b.done}건`, '완료 항목', `${B.b.done}건`],
-      [`${A.evaluated}개`, '평가 항목', `${B.evaluated}개`],
+      [`${A.evaluated}/${A.target}`, '평가 항목', `${B.evaluated}/${B.target}`],
       [`${A.pledgeCount}건`, '공약 수', `${B.pledgeCount}건`]
     ];
     x.lineWidth = 2; x.strokeStyle = 'rgba(255,255,255,.14)';
@@ -3633,7 +3723,7 @@ async function drawShareCanvas(A, B){
     {t:A, img:imgA, color:'#7FB2FF', cx:W * 0.25},
     {t:B, img:imgB, color:'#FFB07A', cx:W * 0.75}
   ];
-  const pw = story ? 154 : 196, ph = story ? 190 : 242;
+  const pw = story ? 142 : 168, ph = story ? 174 : 206;
   const barW = story ? 270 : 320, barH = 14;
   const bigSize = story ? 74 : 96, nameSize = story ? 42 : 52, metaSize = story ? 23 : 26;
 
@@ -3652,10 +3742,12 @@ async function drawShareCanvas(A, B){
     // meta (below name)
     x.fillStyle = '#9DB0C9'; x.font = `500 ${metaSize}px ${SANS}`;
     const metaY = pctY - bigSize * 0.74 - 12;
-    x.fillText(`제${s.t.electionNo}대 · ${s.t.party}`, s.cx, metaY);
+    x.fillText(shareDate(s.t), s.cx, metaY);
+    x.fillText(shareMeta(s.t), s.cx, metaY - metaSize - 6);
+    x.fillText(`제${s.t.electionNo}대 · ${s.t.party}`, s.cx, metaY - (metaSize + 6) * 2);
     // name
     x.fillStyle = '#FFFFFF'; x.font = `800 ${nameSize}px ${SANS}`;
-    const nameY = metaY - metaSize - 12;
+    const nameY = metaY - (metaSize + 6) * 3 - 6;
     x.fillText(s.t.name, s.cx, nameY);
     // photo
     const py = nameY - nameSize - 20 - ph;
